@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         OZON AdBlocker
-// @version      2026-04-16
+// @version      2026-12-02
 // @description
 // @author       Me
 // @match        https://www.ozon.ru/*
@@ -12,9 +12,18 @@
     'use strict';
 
     function removeAdBanners() {
-        const banners = document.querySelectorAll('[data-widget=advBanner]');
-        for (const banner of banners) {
-            banner.style.display = 'none';
+        {
+            const banners = document.querySelectorAll('[data-widget=advBanner]');
+            for (const banner of banners) {
+                banner.style.display = 'none';
+            }
+        }
+
+        {
+            const banners = document.querySelectorAll('[data-widget=seasonWidget]');
+            for (const banner of banners) {
+                banner.style.display = 'none';
+            }
         }
 
         const carousels = document.querySelectorAll('[data-widget=bannerCarousel]');
